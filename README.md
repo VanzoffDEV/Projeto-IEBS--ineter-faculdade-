@@ -1,31 +1,159 @@
-# Projeto IEBS — Faculdade (ADS)
+🚀 Portal IEBS — Plataforma Full-Stack
 
-Primeiro projeto acadêmico desenvolvido no curso de **Análise e Desenvolvimento de Sistemas (ADS)**, estruturado inicialmente com **HTML5**, **CSS3** e **JavaScript**[cite: 13].
+Aplicação web full-stack desenvolvida como parte de um projeto de extensão acadêmica do curso de Análise e Desenvolvimento de Sistemas (ADS).
 
-## 📌 Estrutura Atual do Repositório
-- `index.html`, `Login.html` e `Admin.html` — Páginas principais, acesso e área administrativa[cite: 13].
-- `scripts.js` e `script-Login.js` — Comportamentos e interações em JavaScript[cite: 13].
-- `style.css` e `style-Login.css` — Estilização e layout das telas[cite: 13].
-- Pastas `Agenda/`, `Cultos/`, `Leitura/` e `imagesIEBS/` — Conteúdos, programação e recursos visuais do projeto.
+O projeto evoluiu de um protótipo estático para uma aplicação web moderna e modular, utilizando React, TypeScript, Tailwind CSS, Node.js, Express e MongoDB Atlas.
 
-## 🛠️ Tecnologias da Versão Atual
-- **HTML5**
-- **CSS3**
-- **JavaScript**[cite: 13]
+O objetivo da plataforma é centralizar informações, conteúdos e atividades da comunidade IEBS, oferecendo uma interface intuitiva para os visitantes e um painel administrativo para gerenciamento de conteúdo.
 
-## 🚀 Atualização em Andamento (Nova Versão)
-Estou trabalhando na evolução deste projeto para uma arquitetura mais completa e escalável, utilizando **TypeScript**, **React**, **Tailwind CSS**, **Express**, **MongoDB** e **Thunder Client** (para testes de requisições e endpoints da API).
+📂 Estrutura do Repositório
+text
+Projeto-IEBS/
+│
+├── IEBS_front_end/       # Aplicação Front-End
+├── IEBS_back_end/        # API RESTful
+├── Version1/             # Versão inicial do projeto
+└── Docs/                 # Documentação técnica
 
-A nova versão contará com os módulos e painéis de:
-- **Cultos**
-- **Eventos / Agenda**
-- **Leitura**
-- **Login**
-- **Painel Administrativo (Admin)**
+Descrição dos diretórios
+IEBS_front_end/ — Interface desenvolvida com React, Vite, TypeScript, Tailwind CSS e Axios. Contém páginas públicas, autenticação e painel administrativo.
+IEBS_back_end/ — API RESTful desenvolvida com Node.js, Express 5, TypeScript e Mongoose, responsável pela comunicação com o banco de dados e autenticação JWT.
+Version1/ — Primeira versão acadêmica do projeto, desenvolvida com HTML5, CSS3 e JavaScript puro, mantida como registro da evolução da aplicação.
+Docs/ — Documentação técnica, modelagem e anotações de apoio ao desenvolvimento.
+🛠️ Tecnologias Utilizadas
+Front-End
+React
+Vite
+TypeScript
+Tailwind CSS
+Axios
+Back-End
+Node.js
+Express 5
+TypeScript
+MongoDB Atlas
+Mongoose
+JWT (JSON Web Token)
+dotenv
+Thunder Client
+✨ Funcionalidades
+🌐 Área Pública
+Home: Página inicial com apresentação institucional e navegação entre as seções do portal.
+Cultos: Exibição dos dias, horários, formatos (presencial, online e híbrido) e localização dos cultos.
+Agenda / Eventos: Apresentação da programação e dos próximos eventos da comunidade.
+Leitura: Espaço dedicado a estudos, materiais e leituras bíblicas.
+🔐 Autenticação e Administração
+Login administrativo: Acesso restrito por autenticação JWT.
+Proteção de rotas: Validação de token para acesso aos recursos administrativos.
+Painel Administrativo: Interface para gerenciamento de conteúdos.
+Gerenciamento de Cultos: Cadastro, listagem e exclusão de cultos, com persistência dos dados no MongoDB Atlas.
+⚙️ Como Executar o Projeto Localmente
+Pré-requisitos
 
-## 💻 Como Visualizar Localmente (Versão Atual)
-Abra o arquivo `index.html` no navegador ou utilize um servidor local (como a extensão *Live Server* no VS Code).
+Antes de iniciar, certifique-se de possuir:
 
----
+Node.js
+Git
+Uma conta no MongoDB Atlas
+1. Clonar o repositório
+bash
+git clone https://github.com/VanzoffDEV/Projeto-IEBS--ineter-faculdade-.git
 
-Desenvolvido por **Abelardo Vanzoff** · [LinkedIn](https://www.linkedin.com/in/abelardo-vanzoff-9042b3196/) · [GitHub](https://github.com/VanzoffDEV) · [Portfólio](https://vanzoffdev.vercel.app/)
+cd Projeto-IEBS--ineter-faculdade-
+
+2. Configurar e executar o Back-End
+
+Acesse o diretório do servidor:
+
+bash
+cd IEBS_back_end
+
+
+Instale as dependências:
+
+bash
+npm install
+
+
+Crie um arquivo .env na raiz do diretório IEBS_back_end/:
+
+env
+PORT=3333
+MONGO_URI=sua_string_de_conexao_mongodb_atlas
+JWT_SECRET=sua_chave_secreta_jwt
+
+
+Importante: Substitua os valores de exemplo pelas suas próprias credenciais. Não compartilhe ou versione o arquivo .env.
+
+Inicie o servidor:
+
+bash
+npm run dev
+
+3. Configurar e executar o Front-End
+
+Abra outro terminal e retorne à raiz do projeto.
+
+Acesse o diretório do Front-End:
+
+bash
+cd IEBS_front_end
+
+
+Instale as dependências:
+
+bash
+npm install
+
+
+Inicie a aplicação:
+
+bash
+npm run dev
+
+4. Acessar a aplicação
+
+Após iniciar o Vite, acesse no navegador o endereço disponibilizado no terminal.
+
+Geralmente:
+
+text
+http://localhost:5173
+
+🔌 API e Autenticação
+
+O Back-End disponibiliza endpoints REST para comunicação entre o Front-End e o banco de dados.
+
+Entre os recursos implementados estão:
+
+POST /api/auth/login — Autenticação de administradores.
+Rotas administrativas protegidas por JWT.
+Operações de cadastro, listagem e exclusão de cultos.
+
+A autenticação utiliza tokens JWT enviados no cabeçalho HTTP:
+
+http
+Authorization: Bearer SEU_TOKEN_JWT
+
+🚧 Próximas Evoluções
+
+O projeto continua em desenvolvimento e possui as seguintes melhorias planejadas:
+
+Implementar o consumo dinâmico da API pública na página de Cultos (GET /api/cultos).
+Expandir as operações CRUD administrativas para o módulo de Agenda.
+Expandir as operações CRUD administrativas para o módulo de Leitura.
+Melhorar a validação e o tratamento de erros da aplicação.
+Realizar o deploy do Front-End e Back-End em ambiente de produção.
+👨‍💻 Desenvolvedor
+
+Abelardo Vanzoff
+
+Estudante de Análise e Desenvolvimento de Sistemas (ADS) e desenvolvedor interessado em desenvolvimento Full-Stack, criação de aplicações web e soluções tecnológicas.
+
+GitHub: VanzoffDEV
+LinkedIn: linkedin.com/home?originalSubdomain=br
+Portfólio: https://vanzoffdev.vercel.app/
+
+<p align="center">
+Desenvolvido com dedicação e tecnologia ❤️
+</p>
