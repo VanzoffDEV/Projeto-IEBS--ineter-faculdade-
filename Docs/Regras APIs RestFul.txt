@@ -1,0 +1,17 @@
+
+*Regras de para deixar uma API RESTFUL
+
+
+Uma API RESTful segue seis restrições arquitetônicas (ou regras) definidas por Roy Fielding, sendo as cinco primeiras obrigatórias e a última opcional:
+
+• Cliente-servidor: Separa a interface do usuário (cliente) do armazenamento e processamento de dados (servidor), permitindo que evoluam de forma independente.
+
+• Sem estado (Stateless): O servidor não guarda informações de sessão do cliente entre requisições. Cada chamada deve trazer tudo o que é necessário para ser processada (como tokens de autenticação).
+
+• Capacidade de cache (Cacheable): As respostas devem indicar se podem ou não ser armazenadas em cache para reduzir requisições repetidas e melhorar a performance.
+
+• Interface uniforme: Padroniza a comunicação entre cliente e servidor por meio de recursos identificados por URIs (ex.: /usuarios/1), métodos HTTP (GET, POST, PUT, PATCH, DELETE), representações (como JSON) e mensagens autodescritivas.
+
+• Sistema em camadas: Permite camadas intermediárias (como proxies, gateways e load balancers) sem que o cliente saiba se fala direto com o servidor final.
+
+• Código sob demanda (opcional): Permite que o servidor envie código executável (como JavaScript) para o cliente rodar.

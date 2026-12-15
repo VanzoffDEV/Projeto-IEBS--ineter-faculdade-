@@ -1,0 +1,15 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (NUNCA subir senhas/chaves)
+.env
+.env.*
+!.env.example
+
+# Builds
+dist/
+build/
+
+# Sistema / Editor
+.DS_Store
+Thumbs.db

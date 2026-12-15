@@ -1,0 +1,43 @@
+packege.json
+npm init -y
+
+congiguração do typescript o tsconfig.json
+npx tsc --init 
+
+depedencia pricipais
+npm install express mongoose express-validator dotenv cors winston morgan
+
+dependencias de desenvolvimento
+npm install -D typescript @types/node @types/cors @types/morgan tsx
+
+extensão para substitur o postman
+Thunder Client
+
+
+front end install 
+npm create vite@latest frontend -- --template react-ts
+npm create vite@latest . -- --template react-ts
+
+npm install lucide-react
+
+config de caso se o tailwindcss der problema
+"css.lint.unknownAtRules": "ignore",
+"files.associations": {
+  "*.css": "tailwindcss"
+}
+cd frontend
+npm install
+
+
+
+npm run dev: 
+Sobe o back-end em modo desenvolvimento com watch (tsx watch), reiniciando sozinho quando você salva algum arquivo .ts.
+
+npm run build: 
+Compila o TypeScript para JavaScript na pasta de saída (dist/).
+
+npm start: 
+Sobe a versão compilada (node dist/app.js), útil para simular o ambiente de produção antes de publicar.
+
+npm run test:api: 
+Roda um script automático de fumaça (smoke test) usando fetch para testar suas rotas enquanto o servidor estiver ativo.
