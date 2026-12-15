@@ -80,10 +80,10 @@ npm install
 
 ### 🚀 Próximas Evoluções
 
-.Consumo dinâmico da API pública na página de Cultos (GET /api/cultos).
+-**Consumo dinâmico da API pública na página de Cultos (GET /api/cultos).**
 
-.Expansão do CRUD administrativo para os módulos de Agenda e Leitura.
+-**.Expansão do CRUD administrativo para os módulos de Agenda e Leitura.**
 
-.Deploy em produção do front-end e back-end.
+-**.Deploy em produção do front-end e back-end.**
 
- Desenvolvido por Abelardo Vanzoff · [LinkedIn](https://www.linkedin.com/in/abelardo-vanzoff-9042b3196/) · [GitHub]() · [Portfólio](https://vanzoffdev.vercel.app/)
+ Desenvolvido por Abelardo Vanzoff -**· [LinkedIn](https://www.linkedin.com/in/abelardo-vanzoff-9042b3196/)** -**·[GitHub]()** -**·[Portfólio](https://vanzoffdev.vercel.app/)**
