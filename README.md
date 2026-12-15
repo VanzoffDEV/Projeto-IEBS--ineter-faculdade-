@@ -80,7 +80,7 @@ npm install
 
 ### 🚀 Próximas Evoluções
 
- **Consumo dinâmico da API pública na página de Cultos (GET /api/cultos).**
+ **.Consumo dinâmico da API pública na página de Cultos (GET /api/cultos).**
 
  **.Expansão do CRUD administrativo para os módulos de Agenda e Leitura.**
 
