@@ -2,7 +2,7 @@
 
 Aplicação web full-stack desenvolvida como parte de um projeto de extensão acadêmica do curso de Análise e Desenvolvimento de Sistemas (ADS).
 
-O projeto evoluiu de um protótipo estático para uma aplicação web moderna e modular, utilizando React, TypeScript, Tailwind CSS, Node.js, Express e MongoDB Atlas.
+O projeto evoluiu de um protótipo estático para uma aplicação web moderna, modular e escalável, utilizando tecnologias como React, TypeScript, Tailwind CSS, Node.js, Express e MongoDB Atlas.
 
 O objetivo da plataforma é centralizar informações, conteúdos e atividades da comunidade IEBS, oferecendo uma interface intuitiva para os visitantes e um painel administrativo para gerenciamento de conteúdo.
 
@@ -11,8 +11,11 @@ text
 Projeto-IEBS/
 │
 ├── IEBS_front_end/       # Aplicação Front-End
+│
 ├── IEBS_back_end/        # API RESTful
+│
 ├── Version1/             # Versão inicial do projeto
+│
 └── Docs/                 # Documentação técnica
 
 Descrição dos diretórios
@@ -22,20 +25,20 @@ Version1/ — Primeira versão acadêmica do projeto, desenvolvida com HTML5, CS
 Docs/ — Documentação técnica, modelagem e anotações de apoio ao desenvolvimento.
 🛠️ Tecnologias Utilizadas
 Front-End
-React
-Vite
-TypeScript
-Tailwind CSS
-Axios
+React — Biblioteca para construção de interfaces.
+Vite — Ferramenta de desenvolvimento e build.
+TypeScript — Tipagem estática e maior segurança no desenvolvimento.
+Tailwind CSS — Estilização responsiva e utilitária.
+Axios — Comunicação HTTP com a API, utilizando interceptors para envio automático do token JWT.
 Back-End
-Node.js
-Express 5
-TypeScript
-MongoDB Atlas
-Mongoose
-JWT (JSON Web Token)
-dotenv
-Thunder Client
+Node.js — Ambiente de execução JavaScript.
+Express 5 — Framework para construção da API REST.
+TypeScript — Tipagem estática no servidor.
+MongoDB Atlas — Banco de dados NoSQL em nuvem.
+Mongoose — Modelagem e interação com o MongoDB.
+JWT (JSON Web Token) — Autenticação e proteção de rotas administrativas.
+dotenv — Gerenciamento de variáveis de ambiente.
+Thunder Client — Testes e validação dos endpoints da API.
 ✨ Funcionalidades
 🌐 Área Pública
 Home: Página inicial com apresentação institucional e navegação entre as seções do portal.
@@ -52,9 +55,10 @@ Pré-requisitos
 
 Antes de iniciar, certifique-se de possuir:
 
-Node.js
-Git
-Uma conta no MongoDB Atlas
+Node.js instalado.
+Git instalado.
+Uma conta no MongoDB Atlas.
+Um gerenciador de pacotes, como npm.
 1. Clonar o repositório
 bash
 git clone https://github.com/VanzoffDEV/Projeto-IEBS--ineter-faculdade-.git
@@ -75,7 +79,7 @@ bash
 npm install
 
 
-Crie um arquivo .env na raiz do diretório IEBS_back_end/:
+Crie um arquivo .env na raiz do diretório IEBS_back_end/ e configure as variáveis de ambiente:
 
 env
 PORT=3333
@@ -85,7 +89,7 @@ JWT_SECRET=sua_chave_secreta_jwt
 
 Importante: Substitua os valores de exemplo pelas suas próprias credenciais. Não compartilhe ou versione o arquivo .env.
 
-Inicie o servidor:
+Inicie o servidor em ambiente de desenvolvimento:
 
 bash
 npm run dev
@@ -151,8 +155,8 @@ Abelardo Vanzoff
 Estudante de Análise e Desenvolvimento de Sistemas (ADS) e desenvolvedor interessado em desenvolvimento Full-Stack, criação de aplicações web e soluções tecnológicas.
 
 GitHub: VanzoffDEV
-LinkedIn: linkedin.com/home?originalSubdomain=br
-Portfólio: https://vanzoffdev.vercel.app/
+LinkedIn: Meu perfil no LinkedIn
+Portfólio: Meu portfólio
 
 <p align="center">
 Desenvolvido com dedicação e tecnologia ❤️
