@@ -48,29 +48,35 @@ Aplicação web full-stack desenvolvida a partir de um projeto de extensão acad
 ```bash
 git clone [https://github.com/VanzoffDEV/Projeto-IEBS--ineter-faculdade-.git](https://github.com/VanzoffDEV/Projeto-IEBS--ineter-faculdade-.git)
 cd Projeto-IEBS--ineter-faculdade-
+```
 
 ### 2. Configurar e rodar o Back-End (`IEBS_back_end`)
 
 ```bash
 cd IEBS_back_end
 npm install
+```
 
 ##  Crie um arquivo .env na raiz de IEBS_back_end/ com as suas variáveis de ambiente (exemplo):
-
-```PORT=3333
-  MONGO_URI=sua_string_de_conexao_mongodb_atlas
+```bash
+ PORT=3333
+ MONGO_URI=sua_string_de_conexao_mongodb_atlas
  JWT_SECRET=sua_chave_secreta_jwt
-
+```
 ## Inicie o servidor:
- ```npm run dev
+ ```bash
+   npm run dev
+ ```
 
 ###  3. Configurar e rodar o Front-End (IEBS_front_end)
 
   ## Em outro terminal, a partir da raiz do projeto:
-```cd IEBS_front_end
+```bash
+   cd IEBS_front_end
    npm install
    npm run dev
-```Acesse no navegador o endereço exibido pelo Vite (geralmente http://localhost:5173).
+   Acesse no navegador o endereço exibido pelo Vite (geralmente http://localhost:5173).
+   ```
 
 ### 🚀 Próximas Evoluções
 
@@ -80,4 +86,4 @@ npm install
 
 .Deploy em produção do front-end e back-end.
 
-Desenvolvido por Abelardo Vanzoff · LinkedIn · GitHub · Portfólio
+ Desenvolvido por Abelardo Vanzoff · [LinkedIn](https://www.linkedin.com/in/abelardo-vanzoff-9042b3196/) · [GitHub]() · [Portfólio](https://vanzoffdev.vercel.app/)
