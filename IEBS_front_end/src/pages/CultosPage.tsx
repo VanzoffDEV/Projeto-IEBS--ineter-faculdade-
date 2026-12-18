@@ -1,85 +1,135 @@
-import type{ PageKey } from "../components/NavBar";
-import {useState} from "react";
-
-import{
- Church, 
- Clock, 
- Calendar, 
- PlayCircle,
+import type { PageKey } from "../components/NavBar";
+import { useEffect, useState } from "react";
+import {
+  Church,
+  Clock,
+  Calendar,
+  PlayCircle,
   MapPin,
-   Radio ,
-   ArrowRight
+  Radio,
+  ArrowRight,
+} from "lucide-react";
 
-} from "lucide-react"
-
-interface Cultoprops{
-  onNavigate?:(page:PageKey)=>void;
+interface CultoProps {
+  onNavigate?: (page: PageKey) => void;
 }
 
 export type CultoFormat = "Presencial e Online" | "Presencial";
 
-
-export interface CultoItem{
-    id:string;
-    dayOfWeek:"Quinta-Feira" | "Sábado" | "Domingo";
-    title:string;
-    description:string;
-    date:Date;
-    time:string;
-    location:string;
-    format:CultoFormat;
-    watchUrl?:string;
+export interface CultoItem {
+  id: string;
+  dayOfWeek: string;
+  title: string;
+  description: string;
+  date?: Date;
+  time: string;
+  location: string;
+  format: CultoFormat;
+  watchUrl?: string;
 }
 
-const WEEKLY_CULTOS:CultoItem[] = [
-  {
-    id:"1",
-    dayOfWeek:"Quinta-Feira",
-    title:"Culto de Oração",
-    description:"Culto de Oração e Intercessão",
-    date:new Date(),
-    time:"19:30",
-    location:"IEBS (Ministério Bom Samaritano) em Paulista - PE é Av. Presidente Tancredo Neves, 530 - Jardim Paulista, Paulista - PE, CEP 53409-190.",
-    format:"Presencial e Online",
-    watchUrl:"https://www.youtube.com/@IEBSPaulista/live"
-  },
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "https://iebs-backend.onrender.com/api"
+).replace(/\/$/, "");
 
-  {
-    id:"2",
-    dayOfWeek:"Sábado",
-    title:"Culto de Louvor",
-    description:"Culto de Louvor e Adoração",
-    date:new Date(),
-    time:"10:00",
-    location:"IEBS (Ministério Bom Samaritano) em Paulista - PE é Av. Presidente Tancredo Neves, 530 - Jardim Paulista, Paulista - PE, CEP 53409-190.",
-    format:"Presencial e Online",
-    watchUrl:"https://www.youtube.com/@IEBSPaulista/live"
-  },
+const DEFAULT_LOCATION =
+  "IEBS (Ministério Bom Samaritano) em Paulista - PE é Av. Presidente Tancredo Neves, 530 - Jardim Paulista, Paulista - PE, CEP 53409-190.";
 
-  {
-    id:"3",
-    dayOfWeek:"Domingo",
-    title:"Culto de Celebração",
-    description:"Culto de Celebração e Agradecimento",
-    date:new Date(),
-    time:"19:30",
-    location:"IEBS (Ministério Bom Samaritano) em Paulista - PE é Av. Presidente Tancredo Neves, 530 - Jardim Paulista, Paulista - PE, CEP 53409-190.",
-    format:"Presencial",
-    watchUrl:"https://www.youtube.com/@IEBSPaulista/live"
-  }
-];
+const DEFAULT_WATCH_URL = "https://www.youtube.com/@IEBSPaulista/live";
 
-export function CultosPage({onNavigate}:Cultoprops){
-  const [selectedFormat,setSelectedFormat] = useState<"Todos" | CultoFormat >("Todos");
+function normalizeCulto(raw: Record<string, unknown>, index: number): CultoItem {
+  const rawFormat = String(raw.format ?? raw.formato ?? "Presencial");
+  const format: CultoFormat =
+    rawFormat === "Presencial e Online" ? "Presencial e Online" : "Presencial";
 
- const filteredCultos = 
-  selectedFormat === "Todos" 
-  ? WEEKLY_CULTOS 
-  : WEEKLY_CULTOS.filter(culto => culto.format === selectedFormat);
+  const rawWatchUrl =
+    typeof raw.watchUrl === "string" && raw.watchUrl.trim()
+      ? raw.watchUrl.trim()
+      : typeof raw.linkTransmissao === "string" && raw.linkTransmissao.trim()
+        ? raw.linkTransmissao.trim()
+        : format === "Presencial e Online"
+          ? DEFAULT_WATCH_URL
+          : undefined;
 
- return (
+  return {
+    id: String(raw._id ?? raw.id ?? index + 1),
+    dayOfWeek: String(raw.dayOfWeek ?? raw.diaSemana ?? raw.day ?? "Culto"),
+    title: String(raw.title ?? raw.titulo ?? "Culto IEBS"),
+    description: String(raw.description ?? raw.descricao ?? ""),
+    time: String(raw.time ?? raw.horario ?? ""),
+    location: String(raw.location ?? raw.local ?? DEFAULT_LOCATION),
+    format,
+    watchUrl: rawWatchUrl,
+  };
+}
+
+export function CultosPage({ onNavigate }: CultoProps) {
+  const [selectedFormat, setSelectedFormat] = useState<"Todos" | CultoFormat>(
+    "Todos"
+  );
+  const [cultos, setCultos] = useState<CultoItem[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadCultos() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/cultos`, {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error(`Falha ao carregar cultos (${response.status})`);
+        }
+
+        const data: unknown = await response.json();
+        const list = Array.isArray(data)
+          ? data
+          : Array.isArray((data as { items?: unknown[] })?.items)
+            ? (data as { items: unknown[] }).items
+            : [];
+
+        if (active) {
+          setCultos(
+            list.map((item, idx) =>
+              normalizeCulto((item ?? {}) as Record<string, unknown>, idx)
+            )
+          );
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Não foi possível carregar os cultos no momento."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadCultos();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filteredCultos =
+    selectedFormat === "Todos"
+      ? cultos
+      : cultos.filter((culto) => culto.format === selectedFormat);
+
+  return (
     <div className="space-y-8">
-
       <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -109,7 +159,6 @@ export function CultosPage({onNavigate}:Cultoprops){
           )}
         </div>
 
-    
         <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-5">
           {(["Todos", "Presencial e Online", "Presencial"] as const).map(
             (format) => {
@@ -133,9 +182,16 @@ export function CultosPage({onNavigate}:Cultoprops){
         </div>
       </section>
 
-    
       <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredCultos.length === 0 ? (
+        {loading ? (
+          <div className="col-span-full rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
+            Carregando programação de cultos...
+          </div>
+        ) : error ? (
+          <div className="col-span-full rounded-2xl border border-red-900/50 bg-red-950/30 p-8 text-center text-sm text-red-300">
+            {error}
+          </div>
+        ) : filteredCultos.length === 0 ? (
           <div className="col-span-full rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
             Nenhum culto encontrado para o formato selecionado.
           </div>
@@ -150,10 +206,12 @@ export function CultosPage({onNavigate}:Cultoprops){
                   <span className="text-sm font-bold text-white">
                     {culto.dayOfWeek}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-medium text-amber-300">
-                    <Clock className="h-3.5 w-3.5" />
-                    {culto.time}
-                  </span>
+                  {culto.time && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-medium text-amber-300">
+                      <Clock className="h-3.5 w-3.5" />
+                      {culto.time}
+                    </span>
+                  )}
                 </div>
 
                 <div className="mt-3">
@@ -201,7 +259,6 @@ export function CultosPage({onNavigate}:Cultoprops){
         )}
       </section>
 
-    
       <section className="rounded-2xl border border-slate-800 bg-slate-800/40 p-6">
         <h3 className="text-base font-semibold text-white">
           Primeira vez visitando a IEBS?
