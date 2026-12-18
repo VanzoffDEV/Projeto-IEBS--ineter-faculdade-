@@ -6,14 +6,19 @@ import { hashPassword, signToken, verifyPassword } from "../utils/authToken.js";
 import type { AuthenticatedRequest } from "../middlewares/authMiddleware.js";
 
 export async function ensureDefaultAdmin(): Promise<void> {
-  const exists = await AdminUser.findOne({ email: env.adminEmail.toLowerCase() });
+  const email = env.adminEmail.toLowerCase();
+  const exists = await AdminUser.findOne({ email });
+
   if (!exists) {
     await AdminUser.create({
       name: "Administrador IEBS",
-      email: env.adminEmail.toLowerCase(),
+      email,
       passwordHash: hashPassword(env.adminPassword),
       role: "admin",
     });
+  } else if (!verifyPassword(env.adminPassword, exists.passwordHash)) {
+    exists.passwordHash = hashPassword(env.adminPassword);
+    await exists.save();
   }
 }
 
